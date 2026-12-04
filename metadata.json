@@ -1,0 +1,6 @@
+{
+  "name": "Al-Mohtaref",
+  "description": "Precision soap and detergent ingredient ratio calculator for liquid, solid bar, and paste soap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

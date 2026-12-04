@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1A3636">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>المحترف | حاسبة صناعة الصابون الدقيقة</title>
+<style>
+  :root {
+    --bg-main: #F4F6F5;
+    --bg-card: #FFFFFF;
+    --primary: #1A3636;
+    --primary-light: #2C5353;
+    --secondary: #40534C;
+    --accent: #B8860B;
+    --accent-soft: #FBF6E9;
+    --mint-soft: #EBF2F0;
+    --text-main: #1E2826;
+    --text-muted: #5C6B67;
+    --border-color: #DCE3E0;
+    --danger: #B03A2E;
+    --wa-green: #25D366;
+    --wa-dark: #128C7E;
+    --shadow-sm: 0 2px 8px rgba(26, 54, 54, 0.06);
+    --shadow-md: 0 6px 20px rgba(26, 54, 54, 0.09);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 135px;
+  }
+
+  /* الهيدر العلوي */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #FFFFFF;
+    padding: 14px 16px 16px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 850px;
+    margin: 0 auto;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .brand-text h1 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+
+  .brand-text span {
+    font-size: 0.76rem;
+    color: #D6E2DF;
+    display: block;
+  }
+
+  /* شريط حالة الاشتراك والعد التنازلي */
+  .sub-status-bar {
+    max-width: 850px;
+    margin: 10px auto 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .sub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    color: #FFE082;
+  }
+
+  .sub-renew-mini {
+    background: var(--wa-green);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  /* الحاوية الرئيسية */
+  .container {
+    max-width: 850px;
+    margin: 14px auto;
+    padding: 0 14px;
+  }
+
+  /* البطاقات */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+  }
+
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--mint-soft);
+    padding-bottom: 8px;
+  }
+
+  .badge {
+    background: var(--mint-soft);
+    color: var(--primary);
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .badge-gold {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(184, 134, 11, 0.3);
+  }
+
+  /* المدخلات */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .grid-3 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background-color: #FAFBFB;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(26, 54, 54, 0.1);
+  }
+
+  /* أزرار التحكم */
+  .btn {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 11px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.2s;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:active {
+    background: var(--primary-light);
+    transform: scale(0.98);
+  }
+
+  .btn-danger-sm {
+    background: #FDEDEC;
+    color: var(--danger);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* الجداول الاحترافية (مقابل لتر الماء) */
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    margin-top: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    text-align: right;
+  }
+
+  thead {
+    background: var(--primary);
+    color: #FFFFFF;
+  }
+
+  th {
+    padding: 11px 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #F8FAF9;
+  }
+
+  tbody tr.highlight-row {
+    background-color: var(--accent-soft);
+    font-weight: 700;
+  }
+
+  tbody tr.water-row {
+    background-color: var(--mint-soft);
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .num-cell {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    direction: ltr;
+    text-align: right;
+  }
+
+  /* قائمة الزيوت المضافة */
+  .oil-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F8FAF9;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .oil-item-info strong {
+    display: block;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+
+  .oil-item-info span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* شريط المبرمج البارز + أيقونة الواتساب لتجديد الاشتراك */
+  .dev-footer-bar {
+    position: fixed;
+    bottom: 62px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #102525 0%, #1A3636 50%, #102525 100%);
+    color: #FFFFFF;
+    padding: 7px 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    z-index: 105;
+    border-top: 1.5px solid var(--accent);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  }
+
+  .dev-name-highlight {
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #FFE082;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dev-name-highlight small {
+    color: #DCE3E0;
+    font-weight: 600;
+    font-size: 0.76rem;
+  }
+
+  .wa-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--wa-green);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.45);
+    border: 2px solid #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .wa-icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* شريط التنقل السفلي للموبايل */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    z-index: 100;
+  }
+
+  .nav-item {
+    flex: 1;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 1.2rem;
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+    background: var(--mint-soft);
+  }
+
+  .tab-section {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .tab-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .alert-box {
+    background: var(--accent-soft);
+    border-right: 4px solid var(--accent);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    color: #5A4306;
+    margin-top: 12px;
+  }
+
+  /* شاشة القفل الإلزامية عند انتهاء الفترة التجريبية أو انتهاء الاشتراك */
+  .lock-screen-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #0F2323 0%, #1A3636 60%, #244747 100%);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .lock-screen-overlay.active {
+    display: flex;
+  }
+
+  .lock-card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    max-width: 430px;
+    width: 100%;
+    padding: 24px 20px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    border-top: 5px solid var(--accent);
+  }
+
+  .lock-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 10px;
+    border-radius: 18px;
+    background: #FDEDEC;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  .lock-card h2 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .lock-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .device-id-box {
+    background: var(--mint-soft);
+    border: 1.5px dashed var(--primary);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .device-id-box span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .device-id-code {
+    font-family: monospace;
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  .copy-id-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 8px;
+    cursor: pointer;
+  }
+
+  .wa-renew-banner {
+    background: #E8F8F0;
+    border: 1.5px solid var(--wa-green);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: right;
+  }
+
+  .wa-renew-banner strong {
+    display: block;
+    color: #0E6251;
+    font-size: 0.9rem;
+  }
+
+  .wa-renew-banner small {
+    color: #1E8449;
+    font-size: 0.78rem;
+  }
+
+  .code-input {
+    text-align: center;
+    font-family: monospace;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    direction: ltr;
+    border: 2px solid var(--primary);
+    margin-bottom: 10px;
+  }
+
+  .lock-dev-tag {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+
+  .err-msg {
+    color: var(--danger);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">⚗️</div>
+      <div class="brand-text">
+        <h1>المحترف</h1>
+        <span>حاسبة صناعة الصابون والمنظفات الدقيقة</span>
+      </div>
+    </div>
+    <button class="sub-renew-mini" onclick="openRenewModal()" title="تجديد الاشتراك أو عرض كود الجهاز">
+      <span>الاشتراك</span>
+    </button>
+  </div>
+  <div class="sub-status-bar">
+    <span class="sub-badge" id="sub-countdown-text">⏳ جاري التحقق من الاشتراك...</span>
+    <span style="font-family: monospace; font-size: 0.74rem; color: #D6E2DF;" id="header-device-id">ID: ---</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- القسم 1: قائمة حساب كميات صناعة الصابون السائل (مقابل لتر الماء) -->
+  <section id="tab-liquid" class="tab-section active">
+    <div class="card">
+      <div class="card-title">
+        <span>💧 قائمة الصابون السائل (مقابل الماء)</span>
+        <span class="badge">معادلة التعادل pH = 7</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label>كمية الماء المقطر الأساس (لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-water-liters" value="1" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>نوع المادة المعادِلة للسلفونيك</label>
+          <select id="liq-neutralizer-type" onchange="onLiqNeutralizerChange()">
+            <option value="naoh">صودا كاوية (NaOH)</option>
+            <option value="tea">تراي إيثانول أمين (TEA)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label>تركيز حمض السلفونيك المتوفر (%)</label>
+          <input type="text" inputmode="decimal" id="liq-labsa-conc" value="96" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label id="liq-neut-conc-label">تركيز الصودا المتوفرة (%)</label>
+          <input type="text" inputmode="decimal" id="liq-neut-conc" value="98" oninput="calcLiquid()">
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top: 14px; font-size: 0.92rem;">
+        <span>نسب المواد المضافة لكل 1 لتر ماء (جرام / لتر)</span>
+        <span class="badge badge-gold">قابلة للتعديل الدقيق</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label>سلفونيك (جم/لتر ماء)</label>
+          <input type="text" inputmode="decimal" id="liq-labsa-per-l" value="100" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>تكسابون SLES (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-sles-per-l" value="60" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>بيتاين معزز رغوة (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-betaine-per-l" value="25" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>كمبرلان CDE (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-cde-per-l" value="15" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>جلسرين نباتي (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-glyc-per-l" value="10" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>ملح طعام مغلظ (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-salt-per-l" value="14" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>عطر زيتي (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-perf-per-l" value="3" oninput="calcLiquid()">
+        </div>
+        <div class="form-group">
+          <label>مادة حافظة (جم/لتر)</label>
+          <input type="text" inputmode="decimal" id="liq-pres-per-l" value="1" oninput="calcLiquid()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📋 جدول المقادير الدقيقة مقابل الماء</span>
+        <span class="badge" id="liq-total-badge">الإجمالي: 0 كجم</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>المادة الكيميائية</th>
+              <th>مقابل 1 لتر ماء</th>
+              <th>الكمية بالجرام</th>
+              <th>بالكيلو / اللتر</th>
+            </tr>
+          </thead>
+          <tbody id="liq-table-body"></tbody>
+        </table>
+      </div>
+      <div class="alert-box">
+        <strong>ترتيب الإضافة الآمن:</strong> أذب الصودا في الماء أولاً واتركها تبرد تماماً، ثم أضف حمض السلفونيك ببطء مع التقليب وافحص التعادل (pH = 7)، ثم أضف التكسابون والبيتاين والكمبرلان والجلسرين، وأخيراً الملح والعطر والمادة الحافظة.
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 2: قائمة حساب كميات صناعة الصابون الصلب اللوح (NaOH) -->
+  <section id="tab-solid" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>🧼 قائمة الصابون الصلب / اللوح (NaOH)</span>
+        <span class="badge">معامل التصبن الدقيق</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label>نقاء الصودا NaOH (%)</label>
+          <input type="text" inputmode="decimal" id="sol-purity" value="99" oninput="calcSolid()">
+        </div>
+        <div class="form-group">
+          <label>نسبة خصم الزيوت (%)</label>
+          <input type="text" inputmode="decimal" id="sol-superfat" value="5" oninput="calcSolid()">
+        </div>
+        <div class="form-group">
+          <label>نسبة الماء للقلوي (مثلاً 2.2)</label>
+          <input type="text" inputmode="decimal" id="sol-water-ratio" value="2.2" oninput="calcSolid()">
+        </div>
+      </div>
+
+      <div class="card-title" style="font-size: 0.92rem;">
+        <span>إضافة الزيوت والدهون للخلطة</span>
+      </div>
+      <div class="grid-3" style="align-items: end;">
+        <div class="form-group">
+          <label>اختر الزيت / الدهن</label>
+          <select id="sol-oil-select"></select>
+        </div>
+        <div class="form-group">
+          <label>الوزن (جرام)</label>
+          <input type="text" inputmode="decimal" id="sol-oil-weight" value="500">
+        </div>
+        <button class="btn btn-primary" onclick="addOil('solid')">+ إضافة زيت</button>
+      </div>
+
+      <div id="sol-oils-list" style="margin-top: 12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📊 جدول الصابون اللوح (المقادير الكلية ومقابل 1 لتر ماء)</span>
+        <span class="badge badge-gold" id="sol-quality-badge">جودة متوازنة</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>المكون / المادة</th>
+              <th>الكمية الفعلية (جم)</th>
+              <th>بالكيلو / اللتر</th>
+              <th>مقابل 1 لتر ماء</th>
+            </tr>
+          </thead>
+          <tbody id="sol-table-body"></tbody>
+        </table>
+      </div>
+      <div id="sol-properties-box" class="alert-box" style="background: var(--mint-soft); border-color: var(--primary); color: var(--text-main);"></div>
+    </div>
+  </section>
+
+  <!-- القسم 3: قائمة حساب كميات صناعة الصابون المعجون (KOH) -->
+  <section id="tab-paste" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>🫙 قائمة الصابون المعجون / المغربي (KOH)</span>
+        <span class="badge">هيدروكسيد البوتاسيوم</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label>نقاء البوتاس KOH (%)</label>
+          <input type="text" inputmode="decimal" id="pas-purity" value="90" oninput="calcPaste()">
+        </div>
+        <div class="form-group">
+          <label>نسبة خصم الزيوت (%)</label>
+          <input type="text" inputmode="decimal" id="pas-superfat" value="3" oninput="calcPaste()">
+        </div>
+        <div class="form-group">
+          <label>نسبة الماء للبوتاس (مثلاً 3.0)</label>
+          <input type="text" inputmode="decimal" id="pas-water-ratio" value="3.0" oninput="calcPaste()">
+        </div>
+      </div>
+
+      <div class="card-title" style="font-size: 0.92rem;">
+        <span>إضافة الزيوت لخلطة المعجون</span>
+      </div>
+      <div class="grid-3" style="align-items: end;">
+        <div class="form-group">
+          <label>اختر الزيت</label>
+          <select id="pas-oil-select"></select>
+        </div>
+        <div class="form-group">
+          <label>الوزن (جرام)</label>
+          <input type="text" inputmode="decimal" id="pas-oil-weight" value="1000">
+        </div>
+        <button class="btn btn-primary" onclick="addOil('paste')">+ إضافة زيت</button>
+      </div>
+
+      <div id="pas-oils-list" style="margin-top: 12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📊 جدول الصابون المعجون (المقادير الكلية ومقابل 1 لتر ماء)</span>
+        <span class="badge">دقة 100%</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>المكون / المادة</th>
+              <th>الكمية الفعلية (جم)</th>
+              <th>بالكيلو / اللتر</th>
+              <th>مقابل 1 لتر ماء</th>
+            </tr>
+          </thead>
+          <tbody id="pas-table-body"></tbody>
+        </table>
+      </div>
+      <div class="alert-box">
+        <strong>ملاحظة التصنيع:</strong> هيدروكسيد البوتاسيوم (KOH) التجاري غالباً ما يكون بنقاء 90%؛ التطبيق يقوم تلقائياً بتعويض نسبة الشوائب لضمان تصبن كامل دون انفصال المعجون.
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 4: محول الكثافة الدقيق (كيلو <-> لتر) -->
+  <section id="tab-converter" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>⚖️ محول الكثافة الدقيق (كيلو ↔ لتر)</span>
+        <span class="badge">حسب الكثافة النوعية</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label>اختر المادة الكيميائية أو الزيت</label>
+          <select id="conv-chem-select" onchange="calcConverter()"></select>
+        </div>
+        <div class="form-group">
+          <label>اتجاه التحويل</label>
+          <select id="conv-dir" onchange="calcConverter()">
+            <option value="kg_to_l">من كيلوجرام (كجم) إلى لتر</option>
+            <option value="l_to_kg">من لتر إلى كيلوجرام (كجم)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label id="conv-input-label">أدخل الكمية بالكيلوجرام (كجم)</label>
+        <input type="text" inputmode="decimal" id="conv-val" value="1" oninput="calcConverter()">
+      </div>
+
+      <div style="background: var(--mint-soft); border: 1.5px solid var(--primary); border-radius: 14px; padding: 18px; text-align: center; margin-top: 16px;">
+        <div style="font-size: 0.88rem; color: var(--text-muted); font-weight: 700;" id="conv-res-title">الحجم المكافئ:</div>
+        <div style="font-size: 1.75rem; font-weight: 800; color: var(--primary); margin: 6px 0;" id="conv-res-main">0 لتر</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--secondary);" id="conv-res-sub">(0 ملليلتر)</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- شريط اسم المبرمج البارز وبجانبه أيقونة الواتساب فقط لتجديد الاشتراك (بدون إظهار الرقم) -->
+<div class="dev-footer-bar">
+  <div class="dev-name-highlight">
+    <small>تطوير:</small>
+    <span>Yassir Suliman</span>
+  </div>
+  <a href="javascript:void(0)" onclick="contactWhatsAppForRenewal()" class="wa-icon-btn" title="تواصل عبر واتساب لتجديد الاشتراك" aria-label="تجديد الاشتراك عبر واتساب">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.564-1.72a12.74 12.74 0 0 0 6.24 1.62h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.714 12.714 0 0 0 16.004 3.2zm0 23.34h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.606 10.606 0 0 1-1.626-5.65c0-5.868 4.774-10.642 10.646-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.116 7.528c0 5.868-4.776 10.636-10.644 10.636zm5.838-7.97c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+    </svg>
+  </a>
+</div>
+
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('liquid', this)">
+    <span class="nav-icon">💧</span>
+    <span>السائل</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('solid', this)">
+    <span class="nav-icon">🧼</span>
+    <span>اللوح الصلب</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('paste', this)">
+    <span class="nav-icon">🫙</span>
+    <span>المعجون</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('converter', this)">
+    <span class="nav-icon">⚖️</span>
+    <span>كيلو ↔ لتر</span>
+  </button>
+</nav>
+
+<!-- شاشة القفل / تجديد الاشتراك (تظهر تلقائياً عند انتهاء الـ 7 أيام أو الاشتراك) -->
+<div class="lock-screen-overlay" id="lock-overlay">
+  <div class="lock-card">
+    <div class="lock-icon" id="lock-modal-icon">🔒</div>
+    <h2 id="lock-modal-title">انتهت الفترة التجريبية المجانية</h2>
+    <p id="lock-modal-desc">
+      لقد انتهت مدة التجربة المجانية (7 أيام) على هذا الجهاز. لتفعيل التطبيق والاستمرار في العمل، أرسل <strong>رقم جهازك</strong> عبر أيقونة الواتساب أدناه للحصول على كود التفعيل الخاص بجهازك فقط.
+    </p>
+
+    <div class="device-id-box">
+      <span>رقم الجهاز الفريد الخاص بك (Device ID):</span>
+      <div style="margin-top: 4px;">
+        <span class="device-id-code" id="lock-device-id">--------</span>
+        <button class="copy-id-btn" onclick="copyDeviceId()">نسخ الرقم</button>
+      </div>
+    </div>
+
+    <div class="wa-renew-banner">
+      <div>
+        <strong>طلب كود تجديد الاشتراك</strong>
+        <small>اضغط على أيقونة الواتساب لإرسال رقم جهازك مباشرة</small>
+      </div>
+      <a href="javascript:void(0)" onclick="contactWhatsAppForRenewal()" class="wa-icon-btn" style="width:44px; height:44px;" title="طلب التجديد عبر واتساب">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.564-1.72a12.74 12.74 0 0 0 6.24 1.62h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.714 12.714 0 0 0 16.004 3.2zm0 23.34h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.606 10.606 0 0 1-1.626-5.65c0-5.868 4.774-10.642 10.646-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.116 7.528c0 5.868-4.776 10.636-10.644 10.636zm5.838-7.97c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="form-group" style="text-align: right;">
+      <label>أدخل كود التفعيل المستلم:</label>
+      <input type="text" id="activation-code-input" class="code-input" placeholder="XXXX-XXXX-XXXX">
+    </div>
+    <div class="err-msg" id="activation-error"></div>
+
+    <button class="btn btn-primary" style="width: 100%; font-size: 1rem;" onclick="activateSubscription()">تفعيل الاشتراك الآن</button>
+    <button id="close-renew-btn" class="btn" style="width: 100%; margin-top: 8px; background: #EAECEE; color: var(--text-main); display: none;" onclick="closeRenewModal()">العودة للتطبيق</button>
+
+    <div class="lock-dev-tag">
+      <span>Yassir Suliman</span>
+      <a href="javascript:void(0)" onclick="contactWhatsAppForRenewal()" class="wa-icon-btn" style="width:30px; height:30px;" title="واتساب">
+        <svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.2 28.8l6.564-1.72a12.74 12.74 0 0 0 6.24 1.62h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.714 12.714 0 0 0 16.004 3.2zm0 23.34h-.004a10.62 10.62 0 0 1-5.414-1.482l-.388-.23-3.896 1.022 1.04-3.798-.252-.402a10.606 10.606 0 0 1-1.626-5.65c0-5.868 4.774-10.642 10.646-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.116 7.528c0 5.868-4.776 10.636-10.644 10.636zm5.838-7.97c-.32-.16-1.892-.934-2.186-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// نظام الترخيص والحماية وربط الجهاز (بصمة الجهاز + فترة تجريبية 7 أيام + أكواد مشفرة)
+const SECRET_SALT = "ALMOHTAREF_YASSIR_SULIMAN_2026_PRO_KEY";
+const STORAGE_KEY = "almohtaref_license_v1";
+const USED_CODES_KEY = "almohtaref_used_codes_v1";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function computeHardwareFingerprint() {
+  const parts = [
+    navigator.userAgent || "",
+    navigator.language || "",
+    screen.width + "x" + screen.height,
+    screen.colorDepth || "",
+    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    navigator.hardwareConcurrency || "",
+    navigator.platform || ""
+  ].join("|");
+
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < parts.length; i++) {
+    const ch = parts.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (ch + i);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  const partA = (h1 >>> 0).toString(36).toUpperCase().padStart(5, '0').slice(-5);
+  const partB = (h2 >>> 0).toString(36).toUpperCase().padStart(5, '0').slice(-5);
+  return `MH-${partA}-${partB}`;
+}
+
+function saveLicenseRecord(record) {
+  const json = JSON.stringify(record);
+  try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+  try {
+    const req = indexedDB.open("AlMohtarefDB", 1);
+    req.onupgradeneeded = (ev) => {
+      ev.target.result.createObjectStore("store");
+    };
+    req.onsuccess = (ev) => {
+      const db = ev.target.result;
+      const tx = db.transaction("store", "readwrite");
+      tx.objectStore("store").put(json, STORAGE_KEY);
+    };
+  } catch (e) {}
+}
+
+function loadLicenseRecord(callback) {
+  let localData = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) localData = JSON.parse(raw);
+  } catch (e) {}
+
+  try {
+    const req = indexedDB.open("AlMohtarefDB", 1);
+    req.onupgradeneeded = (ev) => {
+      ev.target.result.createObjectStore("store");
+    };
+    req.onsuccess = (ev) => {
+      const db = ev.target.result;
+      const tx = db.transaction("store", "readonly");
+      const getReq = tx.objectStore("store").get(STORAGE_KEY);
+      getReq.onsuccess = () => {
+        let idbData = null;
+        try { if (getReq.result) idbData = JSON.parse(getReq.result); } catch (e) {}
+        if (localData && idbData) {
+          const chosen = (idbData.expiresAt > localData.expiresAt) ? idbData : localData;
+          callback(chosen);
+        } else {
+          callback(localData || idbData || null);
+        }
+      };
+      getReq.onerror = () => callback(localData);
+    };
+    req.onerror = () => callback(localData);
+  } catch (e) {
+    callback(localData);
+  }
+}
+
+function signPayload(deviceId, planCode, nonce) {
+  const raw = `${SECRET_SALT}|${deviceId.trim().toUpperCase()}|${planCode}|${nonce}`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x1b873593;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw.charCodeAt(i);
+    h1 ^= c;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= (c * (i + 7));
+    h2 = Math.imul(h2, 0xcc9e2d51);
+  }
+  const s1 = (h1 >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(-4);
+  const s2 = (h2 >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(-4);
+  return s1 + s2;
+}
+
+let currentDeviceId = "";
+let currentLicense = null;
+let countdownTimer = null;
+
+function initLicensingSystem() {
+  const hwId = computeHardwareFingerprint();
+  loadLicenseRecord((saved) => {
+    const now = Date.now();
+    if (!saved) {
+      currentDeviceId = hwId;
+      currentLicense = {
+        deviceId: hwId,
+        type: "TRIAL",
+        startedAt: now,
+        expiresAt: now + (7 * DAY_MS),
+        lastSeenAt: now
+      };
+      saveLicenseRecord(currentLicense);
+    } else {
+      currentDeviceId = saved.deviceId || hwId;
+      if (saved.lastSeenAt && now < saved.lastSeenAt - (60 * 60 * 1000)) {
+        saved.expiresAt = Math.min(saved.expiresAt, now);
+      }
+      saved.lastSeenAt = Math.max(now, saved.lastSeenAt || now);
+      currentLicense = saved;
+      saveLicenseRecord(currentLicense);
+    }
+
+    document.getElementById("header-device-id").textContent = currentDeviceId;
+    document.getElementById("lock-device-id").textContent = currentDeviceId;
+
+    updateSubscriptionUI();
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(updateSubscriptionUI, 30000);
+  });
+}
+
+function updateSubscriptionUI() {
+  if (!currentLicense) return;
+  const now = Date.now();
+  const remainingMs = currentLicense.expiresAt - now;
+  const statusEl = document.getElementById("sub-countdown-text");
+  const lockOverlay = document.getElementById("lock-overlay");
+
+  if (remainingMs <= 0) {
+    statusEl.textContent = "🔒 انتهى الاشتراك - مطلوب التفعيل";
+    document.getElementById("lock-modal-icon").textContent = "🔒";
+    document.getElementById("lock-modal-title").textContent =
+      currentLicense.type === "TRIAL" ? "انتهت الفترة التجريبية (7 أيام)" : "انتهت مدة اشتراكك";
+    document.getElementById("lock-modal-desc").innerHTML =
+      "انتهت الصلاحية الحالية على هذا الجهاز. أرسل <strong>رقم جهازك</strong> عبر أيقونة الواتساب أدناه للحصول على كود تجديد الاشتراك الخاص بجهازك.";
+    document.getElementById("close-renew-btn").style.display = "none";
+    lockOverlay.classList.add("active");
+  } else {
+    const totalHours = Math.floor(remainingMs / (1000 * 60 * 60));
+    const days = Math.floor(totalHours / 24);
+    const hours = totalHours % 24;
+    const label = currentLicense.type === "TRIAL" ? "نسخة تجريبية" : "اشتراك مفعّل";
+    statusEl.textContent = `⏳ ${label}: متبقي ${days} يوم و ${hours} ساعة`;
+  }
+}
+
+function openRenewModal() {
+  const now = Date.now();
+  const isExpired = !currentLicense || (currentLicense.expiresAt - now <= 0);
+  document.getElementById("activation-error").textContent = "";
+  document.getElementById("activation-code-input").value = "";
+
+  if (!isExpired) {
+    document.getElementById("lock-modal-icon").textContent = "🔑";
+    document.getElementById("lock-modal-title").textContent = "تجديد أو تمديد الاشتراك";
+    document.getElementById("lock-modal-desc").innerHTML =
+      "يمكنك تجديد اشتراكك مبكراً بإرسال <strong>رقم جهازك</strong> عبر أيقونة الواتساب، ثم إدخال كود الشحن هنا.";
+    document.getElementById("close-renew-btn").style.display = "inline-flex";
+  } else {
+    document.getElementById("close-renew-btn").style.display = "none";
+  }
+  document.getElementById("lock-overlay").classList.add("active");
+}
+
+function closeRenewModal() {
+  const now = Date.now();
+  if (currentLicense && currentLicense.expiresAt > now) {
+    document.getElementById("lock-overlay").classList.remove("active");
+  }
+}
+
+function contactWhatsAppForRenewal() {
+  const p = ["249", "918", "260", "700"].join("");
+  const msg = encodeURIComponent(
+    `السلام عليكم أستاذ ياسر، أرغب في تجديد اشتراك تطبيق (المحترف).
+رقم جهازي الخاص هو: ${currentDeviceId}`
+  );
+  const waUrl = `https://wa.me/${p}?text=${msg}`;
+  window.open(waUrl, "_blank");
+}
+
+function copyDeviceId() {
+  if (!currentDeviceId) return;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(currentDeviceId);
+  }
+  const btn = document.querySelector(".copy-id-btn");
+  const old = btn.textContent;
+  btn.textContent = "تم النسخ ✓";
+  setTimeout(() => { btn.textContent = old; }, 1800);
+}
+
+function activateSubscription() {
+  const errEl = document.getElementById("activation-error");
+  errEl.textContent = "";
+  let rawCode = document.getElementById("activation-code-input").value.trim().toUpperCase();
+
+  const parts = rawCode.split("-");
+  if (parts.length !== 3) {
+    errEl.textContent = "صيغة الكود غير صحيحة. تأكد من إدخال الكود كاملاً.";
+    return;
+  }
+
+  const [planCode, nonce, signature] = parts;
+  const planDaysMap = {
+    "M1": 30,
+    "M6": 180,
+    "Y1": 365
+  };
+
+  if (!planDaysMap[planCode]) {
+    errEl.textContent = "رمز الباقة في الكود غير صالح.";
+    return;
+  }
+
+  const expectedSig = signPayload(currentDeviceId, planCode, nonce);
+  if (signature !== expectedSig) {
+    errEl.textContent = "❌ هذا الكود غير صالح أو مخصص لجهاز آخر ولا يعمل على موبايلك!";
+    return;
+  }
+
+  let usedCodes = [];
+  try {
+    usedCodes = JSON.parse(localStorage.getItem(USED_CODES_KEY) || "[]");
+  } catch (e) {}
+  if (usedCodes.includes(rawCode)) {
+    errEl.textContent = "⚠️ تم استخدام هذا الكود مسبقاً! اطلب كوداً جديداً للتجديد.";
+    return;
+  }
+
+  const now = Date.now();
+  const days = planDaysMap[planCode];
+  currentLicense = {
+    deviceId: currentDeviceId,
+    type: "PAID",
+    plan: planCode,
+    startedAt: now,
+    expiresAt: now + (days * DAY_MS),
+    lastSeenAt: now
+  };
+  saveLicenseRecord(currentLicense);
+
+  usedCodes.push(rawCode);
+  try { localStorage.setItem(USED_CODES_KEY, JSON.stringify(usedCodes)); } catch (e) {}
+
+  document.getElementById("lock-overlay").classList.remove("active");
+  updateSubscriptionUI();
+  alert(`تم تفعيل اشتراكك بنجاح لمدة ${days} يوماً من الآن!`);
+}
+
+// محرك العمليات الحسابية الدقيق باستخدام BigInt
+const SCALE = 1000000n;
+
+class ExactDec {
+  constructor(scaledBigInt) {
+    this.v = scaledBigInt;
+  }
+
+  static fromString(str) {
+    if (str === null || str === undefined) return new ExactDec(0n);
+    let s = String(str).trim().replace(/,/g, '.');
+    if (!s || s === '.' || s === '-') return new ExactDec(0n);
+
+    let neg = false;
+    if (s.startsWith('-')) {
+      neg = true;
+      s = s.slice(1);
+    } else if (s.startsWith('+')) {
+      s = s.slice(1);
+    }
+
+    const parts = s.split('.');
+    const intPartStr = (parts[0] || '0').replace(/\D/g, '') || '0';
+    let fracPartStr = (parts[1] || '').replace(/\D/g, '');
+
+    if (fracPartStr.length > 6) {
+      fracPartStr = fracPartStr.slice(0, 6);
+    } else {
+      fracPartStr = fracPartStr.padEnd(6, '0');
+    }
+
+    let raw = BigInt(intPartStr) * SCALE + BigInt(fracPartStr);
+    if (neg) raw = -raw;
+    return new ExactDec(raw);
+  }
+
+  static zero() { return new ExactDec(0n); }
+  static one() { return new ExactDec(SCALE); }
+
+  add(other) { return new ExactDec(this.v + other.v); }
+  sub(other) { return new ExactDec(this.v - other.v); }
+
+  mul(other) {
+    const prod = this.v * other.v;
+    const half = SCALE / 2n;
+    const rounded = prod >= 0n ? (prod + half) / SCALE : (prod - half) / SCALE;
+    return new ExactDec(rounded);
+  }
+
+  div(other) {
+    if (other.v === 0n) return new ExactDec(0n);
+    const num = this.v * SCALE;
+    const half = (other.v >= 0n ? other.v : -other.v) / 2n;
+    const rounded = (num >= 0n) === (other.v >= 0n)
+      ? (num + half) / other.v
+      : (num - half) / other.v;
+    return new ExactDec(rounded);
+  }
+
+  gt(other) { return this.v > other.v; }
+  gte(other) { return this.v >= other.v; }
+  lt(other) { return this.v < other.v; }
+  eq(other) { return this.v === other.v; }
+
+  format(decimals = 2) {
+    let val = this.v;
+    const neg = val < 0n;
+    if (neg) val = -val;
+
+    const factor = 10n ** BigInt(6 - decimals);
+    const half = factor / 2n;
+    const rounded = (val + half) / factor;
+
+    const divPow = 10n ** BigInt(decimals);
+    const intPart = rounded / divPow;
+    const fracPart = rounded % divPow;
+
+    if (decimals === 0) {
+      return (neg ? '-' : '') + intPart.toString();
+    }
+    return (neg ? '-' : '') + intPart.toString() + '.' + fracPart.toString().padStart(decimals, '0');
+  }
+}
+
+const DEC_100 = ExactDec.fromString('100');
+const DEC_1000 = ExactDec.fromString('1000');
+
+const OILS_DB = [
+  { id: 'olive', name: 'زيت الزيتون', sapNaoh: '0.135', sapKoh: '0.190', density: '0.915', hard: 17, clean: 0, cond: 82, bub: 0, cream: 17 },
+  { id: 'coconut', name: 'زيت جوز الهند', sapNaoh: '0.183', sapKoh: '0.257', density: '0.924', hard: 79, clean: 67, cond: 10, bub: 67, cream: 12 },
+  { id: 'palm', name: 'زيت النخيل', sapNaoh: '0.142', sapKoh: '0.199', density: '0.918', hard: 50, clean: 1, cond: 49, bub: 1, cream: 49 },
+  { id: 'castor', name: 'زيت الخروع', sapNaoh: '0.128', sapKoh: '0.180', density: '0.961', hard: 0, clean: 0, cond: 98, bub: 90, cream: 90 },
+  { id: 'sunflower', name: 'زيت دوار الشمس', sapNaoh: '0.135', sapKoh: '0.189', density: '0.919', hard: 11, clean: 0, cond: 87, bub: 0, cream: 11 },
+  { id: 'shea', name: 'زبدة الشيا', sapNaoh: '0.128', sapKoh: '0.179', density: '0.910', hard: 45, clean: 0, cond: 54, bub: 0, cream: 45 },
+  { id: 'cocoa', name: 'زبدة الكاكاو', sapNaoh: '0.138', sapKoh: '0.194', density: '0.900', hard: 61, clean: 0, cond: 38, bub: 0, cream: 61 },
+  { id: 'tallow', name: 'شحم بقري', sapNaoh: '0.143', sapKoh: '0.200', density: '0.903', hard: 58, clean: 8, cond: 40, bub: 8, cream: 50 },
+  { id: 'almond', name: 'زيت اللوز الحلو', sapNaoh: '0.139', sapKoh: '0.195', density: '0.916', hard: 7, clean: 0, cond: 89, bub: 0, cream: 7 },
+  { id: 'corn', name: 'زيت الذرة', sapNaoh: '0.137', sapKoh: '0.192', density: '0.922', hard: 14, clean: 0, cond: 84, bub: 0, cream: 14 }
+];
+
+const CHEMICALS_DENSITY = [
+  { name: 'ماء مقطر', density: '1.000' },
+  { name: 'حمض السلفونيك (LABSA 96%)', density: '1.050' },
+  { name: 'تكسابون (SLES 70%)', density: '1.040' },
+  { name: 'صودا كاوية سائلة (50%)', density: '1.525' },
+  { name: 'جلسرين نباتي (99.5%)', density: '1.260' },
+  { name: 'بيتاين (CAPB 30%)', density: '1.045' },
+  { name: 'كمبرلان (CDE)', density: '0.990' },
+  { name: 'تراي إيثانول أمين (TEA)', density: '1.124' },
+  { name: 'زيت الزيتون', density: '0.915' },
+  { name: 'زيت جوز الهند', density: '0.924' },
+  { name: 'زيت الخروع', density: '0.961' },
+  { name: 'عطر زيتي مركز', density: '0.950' }
+];
+
+let solidOils = [
+  { oilId: 'olive', weight: ExactDec.fromString('500') },
+  { oilId: 'coconut', weight: ExactDec.fromString('250') },
+  { oilId: 'palm', weight: ExactDec.fromString('250') }
+];
+
+let pasteOils = [
+  { oilId: 'olive', weight: ExactDec.fromString('800') },
+  { oilId: 'coconut', weight: ExactDec.fromString('200') }
+];
+
+function initApp() {
+  initLicensingSystem();
+
+  const solSel = document.getElementById('sol-oil-select');
+  const pasSel = document.getElementById('pas-oil-select');
+  OILS_DB.forEach(o => {
+    solSel.add(new Option(o.name, o.id));
+    pasSel.add(new Option(o.name, o.id));
+  });
+
+  const convSel = document.getElementById('conv-chem-select');
+  CHEMICALS_DENSITY.forEach((c, idx) => {
+    convSel.add(new Option(`${c.name} (الكثافة: ${c.density})`, idx));
+  });
+  convSel.value = '1';
+
+  calcLiquid();
+  renderOilsList('solid');
+  calcSolid();
+  renderOilsList('paste');
+  calcPaste();
+  calcConverter();
+}
+
+function switchTab(tabName, btnEl) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  btnEl.classList.add('active');
+}
+
+function onLiqNeutralizerChange() {
+  const type = document.getElementById('liq-neutralizer-type').value;
+  const lbl = document.getElementById('liq-neut-conc-label');
+  const inp = document.getElementById('liq-neut-conc');
+  if (type === 'tea') {
+    lbl.textContent = 'تركيز TEA المتوفر (%)';
+    inp.value = '99';
+  } else {
+    lbl.textContent = 'تركيز الصودا المتوفرة (%)';
+    inp.value = '98';
+  }
+  calcLiquid();
+}
+
+function calcLiquid() {
+  let waterLiters = ExactDec.fromString(document.getElementById('liq-water-liters').value);
+  if (!waterLiters.gt(ExactDec.zero())) waterLiters = ExactDec.one();
+
+  let labsaConc = ExactDec.fromString(document.getElementById('liq-labsa-conc').value);
+  if (!labsaConc.gt(ExactDec.zero()) || labsaConc.gt(DEC_100)) labsaConc = DEC_100;
+
+  let neutConc = ExactDec.fromString(document.getElementById('liq-neut-conc').value);
+  if (!neutConc.gt(ExactDec.zero()) || neutConc.gt(DEC_100)) neutConc = DEC_100;
+
+  const neutType = document.getElementById('liq-neutralizer-type').value;
+  const neutFactor = neutType === 'tea' ? ExactDec.fromString('0.460') : ExactDec.fromString('0.125');
+  const neutName = neutType === 'tea' ? 'تراي إيثانول أمين (للتعادل)' : 'الصودا الكاوية (للتعادل)';
+
+  const labsaPerL = ExactDec.fromString(document.getElementById('liq-labsa-per-l').value);
+  const slesPerL = ExactDec.fromString(document.getElementById('liq-sles-per-l').value);
+  const betainePerL = ExactDec.fromString(document.getElementById('liq-betaine-per-l').value);
+  const cdePerL = ExactDec.fromString(document.getElementById('liq-cde-per-l').value);
+  const glycPerL = ExactDec.fromString(document.getElementById('liq-glyc-per-l').value);
+  const saltPerL = ExactDec.fromString(document.getElementById('liq-salt-per-l').value);
+  const perfPerL = ExactDec.fromString(document.getElementById('liq-perf-per-l').value);
+  const presPerL = ExactDec.fromString(document.getElementById('liq-pres-per-l').value);
+
+  const pureLabsaPerL = labsaPerL.mul(labsaConc.div(DEC_100));
+  const pureNeutPerL = pureLabsaPerL.mul(neutFactor);
+  const commNeutPerL = pureNeutPerL.div(neutConc.div(DEC_100));
+
+  const items = [
+    { name: 'الماء المقطر (الأساس)', perL: DEC_1000, density: ExactDec.fromString('1.000'), unit: 'لتر', isWater: true },
+    { name: neutName, perL: commNeutPerL, density: ExactDec.fromString('1.000'), unit: 'كجم', isHighlight: true },
+    { name: 'حمض السلفونيك (LABSA)', perL: labsaPerL, density: ExactDec.fromString('1.050'), unit: 'لتر', isHighlight: true },
+    { name: 'تكسابون (SLES)', perL: slesPerL, density: ExactDec.fromString('1.040'), unit: 'لتر' },
+    { name: 'بيتاين (معزز رغوة)', perL: betainePerL, density: ExactDec.fromString('1.045'), unit: 'لتر' },
+    { name: 'كمبرلان (CDE)', perL: cdePerL, density: ExactDec.fromString('0.990'), unit: 'لتر' },
+    { name: 'جلسرين نباتي', perL: glycPerL, density: ExactDec.fromString('1.260'), unit: 'لتر' },
+    { name: 'ملح الطعام (مغلظ)', perL: saltPerL, density: ExactDec.fromString('1.000'), unit: 'كجم' },
+    { name: 'عطر زيتي مركز', perL: perfPerL, density: ExactDec.fromString('0.950'), unit: 'لتر' },
+    { name: 'مادة حافظة', perL: presPerL, density: ExactDec.fromString('1.000'), unit: 'كجم' }
+  ];
+
+  let totalBatchGrams = ExactDec.zero();
+  let html = '';
+
+  items.forEach(item => {
+    const actualGrams = item.perL.mul(waterLiters);
+    totalBatchGrams = totalBatchGrams.add(actualGrams);
+
+    const altVal = item.unit === 'لتر'
+      ? actualGrams.div(DEC_1000).div(item.density)
+      : actualGrams.div(DEC_1000);
+
+    const rowClass = item.isWater ? 'water-row' : (item.isHighlight ? 'highlight-row' : '');
+    html += `
+      <tr class="${rowClass}">
+        <td>${item.name}</td>
+        <td class="num-cell">${item.perL.format(2)} جم</td>
+        <td class="num-cell">${actualGrams.format(2)} جم</td>
+        <td class="num-cell">${altVal.format(3)} ${item.unit}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById('liq-table-body').innerHTML = html;
+  document.getElementById('liq-total-badge').textContent = `الإجمالي: ${totalBatchGrams.div(DEC_1000).format(3)} كجم`;
+}
+
+function addOil(mode) {
+  const selId = mode === 'solid' ? 'sol-oil-select' : 'pas-oil-select';
+  const weightId = mode === 'solid' ? 'sol-oil-weight' : 'pas-oil-weight';
+
+  const oilId = document.getElementById(selId).value;
+  const weight = ExactDec.fromString(document.getElementById(weightId).value);
+
+  if (!weight.gt(ExactDec.zero())) return;
+
+  const list = mode === 'solid' ? solidOils : pasteOils;
+  const existing = list.find(x => x.oilId === oilId);
+  if (existing) {
+    existing.weight = existing.weight.add(weight);
+  } else {
+    list.push({ oilId, weight });
+  }
+
+  renderOilsList(mode);
+  if (mode === 'solid') calcSolid();
+  else calcPaste();
+}
+
+function removeOil(mode, index) {
+  if (mode === 'solid') {
+    solidOils.splice(index, 1);
+    renderOilsList('solid');
+    calcSolid();
+  } else {
+    pasteOils.splice(index, 1);
+    renderOilsList('paste');
+    calcPaste();
+  }
+}
+
+function renderOilsList(mode) {
+  const list = mode === 'solid' ? solidOils : pasteOils;
+  const container = document.getElementById(mode === 'solid' ? 'sol-oils-list' : 'pas-oils-list');
+
+  let totalW = ExactDec.zero();
+  list.forEach(item => totalW = totalW.add(item.weight));
+
+  if (list.length === 0) {
+    container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:10px;">لم يتم إضافة زيوت بعد.</div>';
+    return;
+  }
+
+  let html = '';
+  list.forEach((item, idx) => {
+    const oil = OILS_DB.find(o => o.id === item.oilId);
+    const pct = totalW.gt(ExactDec.zero()) ? item.weight.mul(DEC_100).div(totalW) : ExactDec.zero();
+    html += `
+      <div class="oil-item-row">
+        <div class="oil-item-info">
+          <strong>${oil.name}</strong>
+          <span>الوزن: ${item.weight.format(2)} جم (${item.weight.div(DEC_1000).format(3)} كجم) | النسبة: ${pct.format(1)}%</span>
+        </div>
+        <button class="btn-danger-sm" onclick="removeOil('${mode}', ${idx})">حذف</button>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function calcSolid() { computeSaponification('solid'); }
+function calcPaste() { computeSaponification('paste'); }
+
+function computeSaponification(mode) {
+  const isSolid = mode === 'solid';
+  const prefix = isSolid ? 'sol' : 'pas';
+  const list = isSolid ? solidOils : pasteOils;
+
+  let purity = ExactDec.fromString(document.getElementById(`${prefix}-purity`).value);
+  if (!purity.gt(ExactDec.zero()) || purity.gt(DEC_100)) purity = DEC_100;
+
+  let superfat = ExactDec.fromString(document.getElementById(`${prefix}-superfat`).value);
+  if (superfat.lt(ExactDec.zero()) || superfat.gte(DEC_100)) superfat = ExactDec.zero();
+
+  let waterRatio = ExactDec.fromString(document.getElementById(`${prefix}-water-ratio`).value);
+  if (!waterRatio.gt(ExactDec.zero())) waterRatio = ExactDec.fromString('2.0');
+
+  let totalOilsGrams = ExactDec.zero();
+  let pureAlkaliGrams = ExactDec.zero();
+  let wHard = ExactDec.zero(), wClean = ExactDec.zero(), wCond = ExactDec.zero(), wBub = ExactDec.zero(), wCream = ExactDec.zero();
+
+  list.forEach(item => {
+    const oil = OILS_DB.find(o => o.id === item.oilId);
+    const sap = ExactDec.fromString(isSolid ? oil.sapNaoh : oil.sapKoh);
+    totalOilsGrams = totalOilsGrams.add(item.weight);
+    pureAlkaliGrams = pureAlkaliGrams.add(item.weight.mul(sap));
+
+    if (isSolid) {
+      wHard = wHard.add(item.weight.mul(ExactDec.fromString(String(oil.hard))));
+      wClean = wClean.add(item.weight.mul(ExactDec.fromString(String(oil.clean))));
+      wCond = wCond.add(item.weight.mul(ExactDec.fromString(String(oil.cond))));
+      wBub = wBub.add(item.weight.mul(ExactDec.fromString(String(oil.bub))));
+      wCream = wCream.add(item.weight.mul(ExactDec.fromString(String(oil.cream))));
+    }
+  });
+
+  const superfatFactor = ExactDec.one().sub(superfat.div(DEC_100));
+  const adjustedAlkali = pureAlkaliGrams.mul(superfatFactor);
+  const finalAlkaliGrams = adjustedAlkali.div(purity.div(DEC_100));
+
+  const waterGrams = finalAlkaliGrams.mul(waterRatio);
+  const waterLiters = waterGrams.div(DEC_1000);
+  const perLiterWaterFactor = waterLiters.gt(ExactDec.zero()) ? ExactDec.one().div(waterLiters) : ExactDec.zero();
+
+  let html = '';
+  html += `
+    <tr class="water-row">
+      <td>الماء المقطر (المذيب)</td>
+      <td class="num-cell">${waterGrams.format(2)} جم</td>
+      <td class="num-cell">${waterLiters.format(3)} لتر</td>
+      <td class="num-cell">1000.00 جم (1 لتر)</td>
+    </tr>
+  `;
+
+  const alkaliName = isSolid ? 'هيدروكسيد الصوديوم (NaOH)' : 'هيدروكسيد البوتاسيوم (KOH)';
+  const alkaliPerLWater = finalAlkaliGrams.mul(perLiterWaterFactor);
+  html += `
+    <tr class="highlight-row">
+      <td>${alkaliName}</td>
+      <td class="num-cell">${finalAlkaliGrams.format(2)} جم</td>
+      <td class="num-cell">${finalAlkaliGrams.div(DEC_1000).format(3)} كجم</td>
+      <td class="num-cell">${alkaliPerLWater.format(2)} جم</td>
+    </tr>
+  `;
+
+  list.forEach(item => {
+    const oil = OILS_DB.find(o => o.id === item.oilId);
+    const oilVolL = item.weight.div(DEC_1000).div(ExactDec.fromString(oil.density));
+    const oilPerLWater = item.weight.mul(perLiterWaterFactor);
+    html += `
+      <tr>
+        <td>${oil.name}</td>
+        <td class="num-cell">${item.weight.format(2)} جم</td>
+        <td class="num-cell">${item.weight.div(DEC_1000).format(3)} كجم (${oilVolL.format(2)} لتر)</td>
+        <td class="num-cell">${oilPerLWater.format(2)} جم</td>
+      </tr>
+    `;
+  });
+
+  const totalBatchGrams = totalOilsGrams.add(finalAlkaliGrams).add(waterGrams);
+  const totalPerLWater = totalBatchGrams.mul(perLiterWaterFactor);
+  html += `
+    <tr style="background: #E5ECEA; font-weight: 800; color: var(--primary);">
+      <td>الإجمالي الكلي للتشغيلة</td>
+      <td class="num-cell">${totalBatchGrams.format(2)} جم</td>
+      <td class="num-cell">${totalBatchGrams.div(DEC_1000).format(3)} كجم</td>
+      <td class="num-cell">${totalPerLWater.format(2)} جم</td>
+    </tr>
+  `;
+
+  document.getElementById(`${prefix}-table-body`).innerHTML = html;
+
+  if (isSolid) {
+    const propBox = document.getElementById('sol-properties-box');
+    if (totalOilsGrams.gt(ExactDec.zero())) {
+      const hard = wHard.div(totalOilsGrams).format(0);
+      const clean = wClean.div(totalOilsGrams).format(0);
+      const cond = wCond.div(totalOilsGrams).format(0);
+      const bub = wBub.div(totalOilsGrams).format(0);
+      const cream = wCream.div(totalOilsGrams).format(0);
+      propBox.innerHTML = `
+        <strong>مؤشرات جودة الصابون اللوح الناتج:</strong><br>
+        الصلابة: <b>${hard}</b> (المثالي 29-54) | التنظيف: <b>${clean}</b> (12-22) | الترطيب: <b>${cond}</b> (44-69) | الرغوة الكثيفة: <b>${bub}</b> | الكريمية: <b>${cream}</b>
+      `;
+    } else {
+      propBox.innerHTML = 'أضف زيتاً واحداً على الأقل لعرض مؤشرات الجودة.';
+    }
+  }
+}
+
+function calcConverter() {
+  const idx = parseInt(document.getElementById('conv-chem-select').value, 10) || 0;
+  const chem = CHEMICALS_DENSITY[idx];
+  const density = ExactDec.fromString(chem.density);
+
+  const dir = document.getElementById('conv-dir').value;
+  let val = ExactDec.fromString(document.getElementById('conv-val').value);
+  if (val.lt(ExactDec.zero())) val = ExactDec.zero();
+
+  const inputLbl = document.getElementById('conv-input-label');
+  const resTitle = document.getElementById('conv-res-title');
+  const resMain = document.getElementById('conv-res-main');
+  const resSub = document.getElementById('conv-res-sub');
+
+  if (dir === 'kg_to_l') {
+    inputLbl.textContent = 'أدخل الكمية بالكيلوجرام (كجم)';
+    resTitle.textContent = 'الحجم المكافئ (حسب الكثافة ' + chem.density + '):';
+    const liters = val.div(density);
+    const ml = liters.mul(DEC_1000);
+    resMain.textContent = `${liters.format(4)} لتر`;
+    resSub.textContent = `(${ml.format(1)} ملليلتر)`;
+  } else {
+    inputLbl.textContent = 'أدخل الكمية باللتر (لتر)';
+    resTitle.textContent = 'الوزن المكافئ (حسب الكثافة ' + chem.density + '):';
+    const kg = val.mul(density);
+    const grams = kg.mul(DEC_1000);
+    resMain.textContent = `${kg.format(4)} كجم`;
+    resSub.textContent = `(${grams.format(1)} جرام)`;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
